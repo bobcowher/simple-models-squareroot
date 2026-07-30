@@ -5,14 +5,16 @@ from datagenerator import DataGenerator
 from model import Model
 import torch.nn.functional as F
 
-dg = DataGenerator(max=100)
+dg = DataGenerator(max=10)
 
 model = Model(fc_dim=128) 
 
 model.load()
 
-input = torch.tensor([2], dtype=torch.float)
+input = torch.tensor([2 / dg.max], dtype=torch.float)
 
 output = model(input)
 
-print(output)
+output_scaled = output.item() * dg.max_output
+
+print(output_scaled)

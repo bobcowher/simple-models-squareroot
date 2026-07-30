@@ -17,5 +17,5 @@ class DataGenerator():
     def get_batch_normalized(self, batch_size):
         x, y = self.get_batch(batch_size)
 
-        return (x / self.max_output), (y / self.max_output)
+        return (x / self.max), (y / self.max_output)
 

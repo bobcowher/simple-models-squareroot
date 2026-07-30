@@ -5,13 +5,13 @@ from datagenerator import DataGenerator
 from model import Model
 import torch.nn.functional as F
 
-dg = DataGenerator(max=100)
+dg = DataGenerator(max=10)
 
 model = Model(fc_dim=128) 
 
-epochs = 500
-learning_rate = 0.001
-batch_size = 16
+epochs = 10000
+learning_rate = 0.0001
+batch_size = 32 
 
 optimizer = torch.optim.Adam(model.parameters(), lr=learning_rate)
 
@@ -39,7 +39,7 @@ for i in range(epochs):
 
     optimizer.step()
 
-    if(i % 10 == 0):
+    if(i % 100 == 0):
         print(f"Completed epoch {i} with loss {loss.item()}")
         model.save()
 

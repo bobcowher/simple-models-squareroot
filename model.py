@@ -28,7 +28,7 @@ class Model(nn.Module):
 
     def load(self):
         try:
-            self.load_state_dict(self.model_file)
+            self.load_state_dict(torch.load(self.model_file))
             print("Successfully loaded model from ")
         except:
             print("No checkpoint file available")
